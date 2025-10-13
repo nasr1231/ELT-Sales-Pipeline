@@ -1,10 +1,10 @@
-# ETL-engine
+# ELT Sales Pipeline
 
 ![DWH Architecture Diagram](Reporting-Layer/Images/pipeline-architecture.png)
 
 ## 📑 Table of Contents
 
-- [ETL-engine](#etl-engine)  
+- [ELT-engine](#ELT-engine)  
   - [Introduction](#introduction)
   - [Technologies Used And Tools](#technologies-used-and-tools)
   - [Pipeline Architecture](#pipeline-architecture)
@@ -34,7 +34,7 @@ This project utilizes data from two different sources (**CRM** and **ERP**), whi
 
 These datasets are transformed and stored in a **Data Warehouse** using the **Medallion architecture** to structure the data efficiently for analytics.  
 
-I applied **DBT (Data Build Tool)** in the ETL pipeline to transform raw data into analytics-ready datasets, ensuring high-quality and optimized data models for reporting and business intelligence.
+I applied **DBT (Data Build Tool)** in the ELT pipeline to transform raw data into analytics-ready datasets, ensuring high-quality and optimized data models for reporting and business intelligence.
 
 ---
 
@@ -44,7 +44,7 @@ I applied **DBT (Data Build Tool)** in the ETL pipeline to transform raw data in
 - **Python**: For scripting tasks and automating data processes.  
 - **PostgreSQL**: Acted as the data warehouse.
 - **pgAdmin**: A graphical user interface to interact with the PostgreSQL database, inspect data, validate transformations, and execute SQL queries during development and testing.
-- **Airflow**: Managed and scheduled ETL workflows.  
+- **Airflow**: Managed and scheduled ELT workflows.  
 - **DBT (Data Build Tool)**: Handled the transformation and building of data models within the warehouse.  
 - **Power BI**: Delivered the final insights through interactive dashboards and visual reports.  
 
@@ -57,10 +57,10 @@ I applied **DBT (Data Build Tool)** in the ETL pipeline to transform raw data in
 ---
 
 ## Docker Setup 
-To ensure consistency, reusability, and easy environment setup across all tools used in this project, I utilized Docker and Docker Compose to build a fully integrated ETL development environment.
+To ensure consistency, reusability, and easy environment setup across all tools used in this project, I utilized Docker and Docker Compose to build a fully integrated ELT development environment.
 
 ### Custom Dockerfile
-A custom Docker image `engine-airflow-custom:latest` was created based on apache/airflow:2.10.4 to include all necessary libraries used in the ETL pipeline and DBT transformations:
+A custom Docker image `engine-airflow-custom:latest` was created based on apache/airflow:2.10.4 to include all necessary libraries used in the ELT pipeline and DBT transformations:
 
 ```dockerfile
 FROM apache/airflow:2.10.4
@@ -87,11 +87,11 @@ RUN apt-get update && apt-get install -y git
 
 ## DAG Overview
 
-The ETL pipeline is orchestrated by Apache Airflow using the TaskFlow API and Bash Operators, with a focus on modular ingestion, transformation, and testing for CRM and ERP data sources.
+The ELT pipeline is orchestrated by Apache Airflow using the TaskFlow API and Bash Operators, with a focus on modular ingestion, transformation, and testing for CRM and ERP data sources.
 
-![ETL DAG](Reporting-Layer/Images/dag-graph.jpg)
+![ELT DAG](Reporting-Layer/Images/dag-graph.jpg)
 
-![ETL DAG](Reporting-Layer/Images/min-dag-graph.png)
+![ELT DAG](Reporting-Layer/Images/min-dag-graph.png)
 
 ### DAG Overview: sales_pipeline
 This DAG is responsible for extracting, transforming, and loading sales-related data into a PostgreSQL database, then applying DBT models to transform the data into clean dimensional layers.
@@ -99,7 +99,7 @@ See More: [Pipeline.py](airflow/dags/pipeline.py)
 
 ## DBT Models Transformation
 
-The transformation layer of this ETL pipeline is implemented using **DBT (Data Build Tool)** to structure and optimize raw data for analytics and reporting purposes. The transformation process follows a layered approach using the **Medallion Architecture**, specifically focusing on the **Silver** and **Gold** layers.
+The transformation layer of this ELT pipeline is implemented using **DBT (Data Build Tool)** to structure and optimize raw data for analytics and reporting purposes. The transformation process follows a layered approach using the **Medallion Architecture**, specifically focusing on the **Silver** and **Gold** layers.
 
 ### Silver Layer (Cleaned & Structured Data)
 
@@ -293,7 +293,7 @@ WHERE date_value IS NOT NULL OR date_key IS NOT NULL
 
 ### Overview
 
-The **Data Catalog** serves as a centralized document that documents all datasets processed within the ETL engine. It provides metadata for every table across the three standardized layers of the Medallion Architecture: **`Bronze`**,**`Silver`**, and **`Gold`**.
+The **Data Catalog** serves as a centralized document that documents all datasets processed within the ELT engine. It provides metadata for every table across the three standardized layers of the Medallion Architecture: **`Bronze`**,**`Silver`**, and **`Gold`**.
 
 - **Bronze Layer**: Raw, ingested data from `CRM` and `ERP` systems. It contains semi-structured or unprocessed records as they arrive from source systems, offering full data traceability and recovery capabilities.
 - **Silver Layer**: Cleaned and transformed datasets. Here, data is deduplicated, typed, and structured for analytical readiness, providing business-friendly formats.
@@ -392,7 +392,7 @@ This dimension extracts and enriches product information from the CRM system, jo
 ## Reporting
 
 ### Sales Dashboard Report (2010-2014)
-Overview: The ETL pipeline dashboard summarizes sales performance from 2010 to 2014, with total revenue of $146.78M from 18.84K customers (avg. $7.94K/customer).
+Overview: The ELT pipeline dashboard summarizes sales performance from 2010 to 2014, with total revenue of $146.78M from 18.84K customers (avg. $7.94K/customer).
   -	Top Markets: Australia ($45.3M) and the UK ($16.96M) show strong purchasing power, and reflecting high customer purchasing power.
   -	U.S. Performance: U.S. sales reached $45.81M, but average customer spend is lower, indicating weaker purchasing power.
   -	Demographics: The 30-34 age group is the largest segment (17.5%), driving significant sales.
